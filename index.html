@@ -27,29 +27,32 @@
 <body>
 <nav><a href="/fixlist-legal/">Privacy</a><a href="/fixlist-legal/terms/">Terms</a><a href="/fixlist-legal/commerce/">特定商取引法に基づく表記</a></nav>
 <h1>Privacy Policy — Fixlist</h1>
-<p><strong>Last updated:</strong> 2026-09-06</p>
+<p><strong>Last updated:</strong> 2026-09-07</p>
 <p><strong>Fixlist — Website Feedback Reports</strong> ("the extension") is designed to keep your work on your device. There is no signup and no account: every screenshot, annotation, and report you create stays locally in your browser. It communicates with ExtensionPay and Stripe only for the optional Pro subscription feature described under "Payments" below.</p>
 <h2>What the extension stores</h2>
-<p>The extension stores the following <strong>locally on your device</strong>, using the browser's built-in extension storage and IndexedDB. None of it is sent to us or to anyone else:</p>
+<p>The extension stores the following <strong>locally on your device</strong>, using the browser's built-in extension storage and IndexedDB. Your captured website content and reports are not uploaded to us. License-related data is also exchanged with ExtensionPay as described under "Payments":</p>
 <ul>
 <li>Your projects (name, site origin) and issues (title, note, severity, status, the page URL and title, environment info such as browser, OS, window size and language, any console errors recorded during the capture, and the CSS selector of an element you picked)</li>
 <li>Screenshots you capture, together with the annotations you draw on them</li>
 <li>Report settings: the name or business name you choose to show on generated reports, and a count of how many reports you have exported</li>
 <li>Cached Fixlist Pro license status (paid or not, and when it was last checked)</li>
 <li>The date you installed the extension</li>
+<li>ExtensionPay's per-installation API key and cached user data, when available, including the purchaser email, paid status, first payment date, subscription plan, subscription status and cancellation date</li>
 </ul>
 <p>For Chrome Web Store disclosure purposes, this means the extension handles:</p>
 <ul>
 <li><strong>Website content:</strong> the screenshot, console errors and warnings, and the CSS selector of an element you explicitly choose to capture</li>
 <li><strong>Web history:</strong> the URL and title of only the page you explicitly capture; Fixlist does not monitor or store your general browsing history</li>
 <li><strong>User-generated content:</strong> project and issue names, issue notes, annotations, severity and status choices, and report settings</li>
-<li><strong>Personally identifiable information:</strong> the optional name or business name you choose to show on generated reports</li>
+<li><strong>Personally identifiable information:</strong> the optional name or business name you choose to show on generated reports, and the purchaser email received and cached by the bundled ExtensionPay library when available</li>
+<li><strong>Financial and payment information:</strong> paid status, first payment date and subscription details received and cached by ExtensionPay; this does not include payment-card credentials</li>
+<li><strong>Authentication information:</strong> the per-installation API key used by ExtensionPay to identify the installation and check its license</li>
 </ul>
-<p>You can export all of this to a JSON file, or delete any of it, at any time from the extension's Settings page. Uninstalling the extension removes it from your device.</p>
+<p>You can export projects, issues, screenshots, annotations and report settings to a JSON file from Settings, and delete projects or issues from the issue list. The JSON backup does not contain ExtensionPay API keys or its cached user data. Uninstalling the extension removes its local data; it does not cancel a subscription or delete records held by ExtensionPay or Stripe.</p>
 <h2>What the extension does not do</h2>
 <ul>
 <li>No analytics, usage tracking, or telemetry of any kind.</li>
-<li>No cookies, fingerprinting, or tracking identifiers.</li>
+<li>No advertising or analytics cookies, browser fingerprinting, or tracking identifiers. The ExtensionPay API key is used only for license and subscription functionality, not behavioral tracking.</li>
 <li>No selling of data, and no sharing with third parties beyond what the optional Pro subscription itself requires (see "Payments" below).</li>
 <li>No background access to the pages you visit. The extension has no always-on content script and requests no host permissions. It reads a page only in the moment right after you start a capture from the toolbar button (or its keyboard shortcut), and only on that page.</li>
 </ul>
@@ -65,6 +68,7 @@
 <h2>Payments</h2>
 <p>Capturing, annotating, organizing issues into projects, and JSON backup are free forever. Each user gets three free distinct PDF report exports; after that, unlimited PDF report exports require the optional Fixlist Pro subscription ($5/month). Re-exporting the same unchanged selection, or creating both available PDF types for it, does not use another free export.</p>
 <p>Payments and subscription status are handled by <a href="https://extensionpay.com">ExtensionPay</a>, a third-party payment service for browser extensions, together with its payment processor Stripe. To check whether you have an active Pro subscription, the extension contacts extensionpay.com when you open Fixlist's Settings page (options.html) and the locally cached status has expired (at least every 5 minutes if you are not a subscriber, and at least every 12 hours if you are) — not only when you open a payment page yourself. ExtensionPay may process the email address used to purchase or restore access and the associated license/subscription status. Its <a href="https://extensionpay.com/privacy">privacy policy</a> governs that processing.</p>
+<p>The bundled ExtensionPay library creates a per-installation API key when its payment/access flow needs one, stores it in extension storage, and transmits it to ExtensionPay over HTTPS for license checks and payment/access flows. It also caches the user information returned by ExtensionPay locally. When available, this includes the purchaser email, paid status, first payment date, subscription plan, subscription status and cancellation date. These records are used to provide and manage Pro access, not for advertising or analytics. Fixlist does not collect passwords from websites you capture.</p>
 <p>Card and billing details are entered on Stripe-hosted pages and processed by Stripe. We never receive or store your card number or other payment-card credentials. Your locally stored projects, issues, screenshots, and annotations are not sent to ExtensionPay or Stripe.</p>
 <h2>Children</h2>
 <p>The extension is a professional tool and is not directed at children.</p>
